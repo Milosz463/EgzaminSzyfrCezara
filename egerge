@@ -1,0 +1,88 @@
+namespace ConsoleApp3
+{
+    public class Szyfr
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("Podaj tekst do zaszyfrowania");
+            string tekst=Console.ReadLine();
+            Console.WriteLine("Podaj klucz szyfru");
+            int klucz = int.Parse(Console.ReadLine());
+            Console.WriteLine("zaszyfrowany tekst: " + Szyfr.SzyfrCezara(tekst, klucz));
+        }
+        
+    }
+}
+
+using Microsoft.VisualStudio.TestPlatform.TestHost;
+
+namespace TestProject1
+{
+    [TestClass]
+    public sealed class Test1
+    {
+        [TestMethod]
+        public void TestJesliLiczbaDodatnia()
+        {
+            Assert.AreEqual("def", Szyfr.SzyfrCezara("abc", 3));
+        }
+        [TestMethod]
+        public void TestJesliJawneToKoniecAlfabetu()
+        {
+            Assert.AreEqual("abc", Szyfr.SzyfrCezara("xyz", 3));
+        }
+        [TestMethod]
+        public void TestJesliLiczbaJestUjemna()
+        {
+            Assert.AreEqual("abc", Szyfr.SzyfrCezara("def", -3));
+        }
+        [TestMethod]
+        public void TestJesliLiczbaJestWiekszaNiz10()
+        {
+            Assert.AreEqual("def", Szyfr.SzyfrCezara("abc", 29));
+        }
+        [TestMethod]
+        public void TestJesliJestSpacja()
+        {
+            Assert.AreEqual("cd ef", Szyfr.SzyfrCezara("ab cd", 2));
+        }
+    }
+}
+
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace TestProject1
+{
+    public  class Szyfr
+    {
+        public static string SzyfrCezara(string jawny, int klucz)
+        {
+            string zaszyfrowanyTekst = "";
+            string litery = "abcdefghijklmnoprstuvwxyz";
+            string zaszyfrowanyAlfabet = "";
+            if (klucz > 0)
+            {
+                zaszyfrowanyAlfabet = litery.Substring(klucz, litery.Length - klucz) + litery.Substring(0, klucz);
+            }
+            else
+            {
+                int przesuniecie = litery.Length + klucz; 
+                zaszyfrowanyAlfabet = litery.Substring(przesuniecie) + litery.Substring(0, przesuniecie);
+            }
+            Console.WriteLine(zaszyfrowanyAlfabet);
+            for (int i = 0; i < jawny.Length; i++)
+            {
+                int indeks = litery.IndexOf(jawny[i]);
+                zaszyfrowanyTekst += zaszyfrowanyAlfabet[indeks];
+            }
+
+            return zaszyfrowanyTekst;
+        }
+    }
+   
+    }
